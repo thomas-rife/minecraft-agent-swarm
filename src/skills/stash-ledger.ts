@@ -33,14 +33,11 @@ const CATEGORY_MATCHERS: { key: string; match: (n: string) => boolean }[] = [
       n.endsWith("_slab"),
   },
   {
-    key: "metal",
+    key: "tools",
     match: (n) =>
-      n.includes("iron") ||
-      n.includes("copper") ||
-      n.includes("gold") ||
-      n === "coal" ||
-      n === "charcoal" ||
-      n.includes("diamond"),
+      ["pickaxe", "axe", "sword", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots", "shield", "bow"].some(
+        (t) => n.includes(t),
+      ),
   },
   {
     key: "food",
@@ -53,11 +50,14 @@ const CATEGORY_MATCHERS: { key: string; match: (n: string) => boolean }[] = [
       n.includes("seeds"),
   },
   {
-    key: "tools",
+    key: "metal",
     match: (n) =>
-      ["pickaxe", "axe", "sword", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots", "shield", "bow"].some(
-        (t) => n.includes(t),
-      ),
+      n.includes("iron") ||
+      n.includes("copper") ||
+      n.includes("gold") ||
+      n === "coal" ||
+      n === "charcoal" ||
+      n.includes("diamond"),
   },
 ];
 
